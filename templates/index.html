@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker - MVP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Job Tracker</h1>
+            <p class="subtitle">Track your job applications in one place</p>
+        </header>
+
+        <!-- Add New Application Form -->
+        <section class="form-section">
+            <h2>Add New Application</h2>
+            <form id="applicationForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="company">Company *</label>
+                        <input type="text" id="company" name="company" required placeholder="e.g., Google">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role *</label>
+                        <input type="text" id="role" name="role" required placeholder="e.g., Software Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label for="platform">Platform *</label>
+                        <select id="platform" name="platform" required>
+                            <option value="">Select platform</option>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="Wellfound">Wellfound</option>
+                            <option value="Company Website">Company Website</option>
+                            <option value="Indeed">Indeed</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status *</label>
+                        <select id="status" name="status" required>
+                            <option value="">Select status</option>
+                            <option value="applied">Applied</option>
+                            <option value="interview">Interview</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="applied_date">Applied Date</label>
+                        <input type="date" id="applied_date" name="applied_date">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Application</button>
+            </form>
+        </section>
+
+        <!-- Applications List -->
+        <section class="applications-section">
+            <div class="section-header">
+                <h2>Your Applications</h2>
+                <span id="applicationCount" class="badge">0</span>
+            </div>
+            <div id="applicationsList" class="applications-list">
+                <div class="empty-state">
+                    <p>No applications yet. Add your first job application above!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="spinner hidden">
+        <div class="spinner-circle"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
